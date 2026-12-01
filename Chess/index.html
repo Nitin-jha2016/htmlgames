@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ROYAL CHESS | Handcrafted Wooden Edition</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body class="theme-walnut">
+
+    <!-- 3-Second Royal Wooden Sunburst Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-rays"></div>
+        <div class="splash-content">
+            <div class="splash-emblem">
+                <svg viewBox="0 0 240 210" class="splash-svg" aria-label="Royal Wooden Chess Emblem">
+                    <defs>
+                        <linearGradient id="spGold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff4b8"/>
+                            <stop offset="50%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#9a630a"/>
+                        </linearGradient>
+                        <linearGradient id="spMaple" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff8e6"/>
+                            <stop offset="55%" stop-color="#e4be82"/>
+                            <stop offset="100%" stop-color="#a87439"/>
+                        </linearGradient>
+                        <linearGradient id="spWalnut" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#8c5b37"/>
+                            <stop offset="55%" stop-color="#4a2914"/>
+                            <stop offset="100%" stop-color="#1c0d05"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Golden Crest Shield -->
+                    <circle cx="120" cy="108" r="84" fill="rgba(26, 12, 5, 0.72)" stroke="url(#spGold)" stroke-width="5"/>
+                    <circle cx="120" cy="108" r="74" fill="none" stroke="rgba(255, 232, 160, 0.4)" stroke-width="1.5"/>
+
+                    <!-- Mini Wooden Checkered Pedestal -->
+                    <rect x="58" y="148" width="124" height="14" rx="5" fill="url(#spGold)" stroke="#2b1406" stroke-width="2"/>
+
+                    <!-- Left Dark Walnut Knight -->
+                    <g transform="translate(56, 62) scale(1.35)">
+                        <path d="M16,54 L48,54 L47,47 L43,44 C45,35 46,24 40,17 C36,12 31,11 27,11 L24,7 L23,13 C18,16 14,22 14,27 C14,31 18,32 22,30 L28,27 C28,32 23,36 19,41 L16,47 Z"
+                              fill="url(#spWalnut)" stroke="#f6cf6b" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="24" cy="19" r="2.2" fill="#f6cf6b"/>
+                    </g>
+
+                    <!-- Center Light Boxwood Royal King -->
+                    <g transform="translate(88, 34) scale(1.85)">
+                        <rect x="30" y="5" width="4" height="12" rx="1.5" fill="url(#spGold)" stroke="#2b1406" stroke-width="1.2"/>
+                        <rect x="26" y="8" width="12" height="3.8" rx="1.5" fill="url(#spGold)" stroke="#2b1406" stroke-width="1.2"/>
+                        <path d="M15,54 L49,54 L46,45 L42,41 L46,24 C46,18 40,16 32,18 C24,16 18,18 18,24 L22,41 L18,45 Z"
+                              fill="url(#spMaple)" stroke="#2b1406" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="20" y="39.5" width="24" height="3.4" rx="1.6" fill="url(#spGold)" stroke="#2b1406" stroke-width="1.2"/>
+                        <rect x="14" y="51.5" width="36" height="4.8" rx="2.2" fill="url(#spGold)" stroke="#2b1406" stroke-width="1.2"/>
+                    </g>
+                </svg>
+            </div>
+            <h1 class="splash-title">ROYAL CHESS</h1>
+            <p class="splash-sub">HANDCRAFTED WOODEN EDITION</p>
+            <div class="splash-bar-wrap">
+                <div class="splash-bar-fill"></div>
+            </div>
+            <span class="splash-loading-text">CARVING WOODEN BOARD...</span>
+        </div>
+    </div>
+
+    <!-- Main Game Stage -->
+    <main id="game-stage">
+        <!-- Top Bar: Opponent Info + Action Icons -->
+        <header id="hud-top">
+            <div id="top-player-card" class="player-card">
+                <span class="player-wood-dot dot-black" id="top-player-dot"></span>
+                <div class="player-meta">
+                    <div class="player-name-row">
+                        <span id="top-player-name" class="player-name">Grandmaster PC</span>
+                        <span id="top-diff-tag" class="diff-tag">EASY</span>
+                    </div>
+                    <div id="top-captured" class="captured-strip"></div>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button id="btn-flip" class="hud-icon-btn" title="Flip Board View" aria-label="Flip Board">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"/>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                        <polyline points="7 23 3 19 7 15"/>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                    </svg>
+                </button>
+                <button id="btn-guide" class="hud-icon-btn" title="How to Play Chess (Beginner Guide)" aria-label="How to Play">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+                <button id="btn-sound" class="hud-icon-btn" title="Mute / Unmute Sound" aria-label="Toggle Sound">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                    </svg>
+                </button>
+                <button id="btn-menu" class="hud-icon-btn" title="Main Menu" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Handcrafted Curved-Corner Wooden Chessboard -->
+        <section class="board-stage">
+            <div id="chess-board-frame" class="wooden-board-frame">
+                <div class="frame-rivet rivet-tl"></div>
+                <div class="frame-rivet rivet-tr"></div>
+                <div class="frame-rivet rivet-bl"></div>
+                <div class="frame-rivet rivet-br"></div>
+
+                <div class="board-inner-bezel">
+                    <div id="chess-board" class="chess-board" role="grid" aria-label="Wooden Chess Board"></div>
+                    <!-- Smart Hint Arrow SVG Overlay -->
+                    <svg id="hint-arrow-svg" class="hint-arrow-svg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Beginner Coach Tip Strip -->
+        <div id="coach-bar" class="coach-bar">
+            <span class="coach-badge">COACH</span>
+            <span id="coach-text" class="coach-text">Tap any of your wooden pieces to see legal moves — or press Hint!</span>
+        </div>
+
+        <!-- Bottom Bar: Human Player + Hint / Undo Controls -->
+        <footer id="hud-bottom">
+            <div id="bottom-player-card" class="player-card active-turn">
+                <span class="player-wood-dot dot-white" id="bottom-player-dot"></span>
+                <div class="player-meta">
+                    <div class="player-name-row">
+                        <span id="bottom-player-name" class="player-name">You (White)</span>
+                        <span id="turn-pill" class="turn-pill">YOUR TURN</span>
+                    </div>
+                    <div id="bottom-captured" class="captured-strip"></div>
+                </div>
+            </div>
+
+            <div class="bottom-controls">
+                <button id="btn-hint" class="action-btn hint-btn" title="Show Best Move & Tip">
+                    <span>💡</span> HINT
+                </button>
+                <button id="btn-undo" class="action-btn undo-btn" title="Take Back Last Move">
+                    <span>↩</span> UNDO
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Main Menu Modal -->
+    <div id="screen-setup" class="modal-overlay">
+        <div class="royal-wood-card">
+            <div class="card-gold-bar"></div>
+            <div class="menu-header">
+                <div class="menu-crown-badge">♔</div>
+                <h1 class="game-logo">ROYAL CHESS</h1>
+                <p class="game-tagline">Handcrafted Wooden Board &bull; Beginner Friendly</p>
+            </div>
+
+            <!-- Auto-Save Resume Last Game Banner -->
+            <div id="resume-box" class="resume-box" style="display: none;">
+                <button id="btn-resume-match" class="resume-btn">
+                    <span class="resume-title">▶ RESUME LAST GAME</span>
+                    <span id="resume-meta" class="resume-meta">Saved match ready</span>
+                </button>
+                <button id="btn-clear-save" class="resume-clear-btn" title="Discard saved match">✕</button>
+            </div>
+
+            <!-- 1. Game Mode -->
+            <div class="setup-section">
+                <span class="setup-label">Game Mode</span>
+                <div class="opt-grid-2">
+                    <button class="opt-btn selected" data-mode="pc">🤖 Play vs PC</button>
+                    <button class="opt-btn" data-mode="pvp">👥 2 Players Offline</button>
+                </div>
+            </div>
+
+            <!-- 2A. Play As & Difficulty (for vs PC) -->
+            <div id="pc-options-wrap">
+                <div class="setup-section">
+                    <span class="setup-label">Choose Your Side</span>
+                    <div class="opt-grid-2">
+                        <button class="opt-btn selected" data-side="w">♔ White (1st Move)</button>
+                        <button class="opt-btn" data-side="b">♚ Black (2nd Move)</button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <span class="setup-label">PC Difficulty</span>
+                    <div class="opt-grid-3">
+                        <button class="opt-btn selected" data-diff="easy">Beginner</button>
+                        <button class="opt-btn" data-diff="medium">Club</button>
+                        <button class="opt-btn" data-diff="hard">Master</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2B. 2 Players Offline Options (Names & Tabletop View) -->
+            <div id="pvp-options-wrap" style="display: none;">
+                <div class="setup-section">
+                    <span class="setup-label">Offline Player Names</span>
+                    <div class="opt-grid-2">
+                        <input id="input-p1-name" class="pvp-name-input" type="text" maxlength="16" value="Player 1" placeholder="White Player">
+                        <input id="input-p2-name" class="pvp-name-input" type="text" maxlength="16" value="Player 2" placeholder="Black Player">
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <span class="setup-label">Board Orientation</span>
+                    <div class="opt-grid-2">
+                        <button class="opt-btn selected" data-pvpview="fixed">Standard View</button>
+                        <button class="opt-btn" data-pvpview="autoflip">Auto-Flip Each Turn</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Wooden Board Theme -->
+            <div class="setup-section">
+                <span class="setup-label">Select Wooden Board</span>
+                <div class="board-theme-grid">
+                    <button class="theme-card selected" data-theme="walnut">
+                        <span class="theme-swatch" style="background: conic-gradient(#f0d2a2 90deg, #7c4923 90deg 180deg, #f0d2a2 180deg 270deg, #7c4923 270deg);"></span>
+                        <span class="theme-info">
+                            <span class="theme-name">Royal Walnut</span>
+                            <span class="theme-sub">Maple &amp; Gold</span>
+                        </span>
+                    </button>
+                    <button class="theme-card" data-theme="oak">
+                        <span class="theme-swatch" style="background: conic-gradient(#f7e3be 90deg, #a66c38 90deg 180deg, #f7e3be 180deg 270deg, #a66c38 270deg);"></span>
+                        <span class="theme-info">
+                            <span class="theme-name">Classic Oak</span>
+                            <span class="theme-sub">Sunlit Honey</span>
+                        </span>
+                    </button>
+                    <button class="theme-card" data-theme="emerald">
+                        <span class="theme-swatch" style="background: conic-gradient(#f2ebd9 90deg, #2d6a4f 90deg 180deg, #f2ebd9 180deg 270deg, #2d6a4f 270deg);"></span>
+                        <span class="theme-info">
+                            <span class="theme-name">Emerald Club</span>
+                            <span class="theme-sub">Tournament</span>
+                        </span>
+                    </button>
+                    <button class="theme-card" data-theme="ebony">
+                        <span class="theme-swatch" style="background: conic-gradient(#d7d2c8 90deg, #332924 90deg 180deg, #d7d2c8 180deg 270deg, #332924 270deg);"></span>
+                        <span class="theme-info">
+                            <span class="theme-name">Dark Ebony</span>
+                            <span class="theme-sub">Ash &amp; Brass</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="btn-start-match" class="primary-btn">▶ START NEW CHESS MATCH</button>
+            <button id="btn-menu-guide" class="secondary-btn">📖 New to Chess? Quick Piece Guide</button>
+            <p class="hint-foot">Auto-Saves every move &bull; Live Coach Hints &bull; Unlimited Undo</p>
+        </div>
+    </div>
+
+    <!-- Pawn Promotion Modal -->
+    <div id="screen-promote" class="modal-overlay" style="display: none;">
+        <div class="royal-wood-card" style="max-width: 380px;">
+            <div class="card-gold-bar"></div>
+            <h2 class="modal-title">Promote Your Pawn!</h2>
+            <p class="modal-sub">Choose which royal piece to promote into:</p>
+            <div id="promo-choices" class="promo-grid"></div>
+        </div>
+    </div>
+
+    <!-- Beginner's Visual "How to Play Chess" Guide Modal -->
+    <div id="screen-guide" class="modal-overlay" style="display: none;">
+        <div class="royal-wood-card guide-card">
+            <div class="card-gold-bar"></div>
+            <h2 class="modal-title">📖 How to Play Chess</h2>
+            <p class="modal-sub">Goal: Trap the opponent's <strong>King</strong> so it cannot escape (<strong>Checkmate</strong>)!</p>
+
+            <div id="guide-pieces-grid" class="guide-grid"></div>
+
+            <div class="guide-tips-box">
+                <div><strong>✨ Green Dots:</strong> Tap any of your pieces to see every legal move automatically.</div>
+                <div><strong>💡 Hint Button:</strong> Stuck? Press <strong>HINT</strong> anytime and the Coach draws an arrow showing the best move!</div>
+                <div><strong>↩ Undo Button:</strong> Made a mistake? Press <strong>UNDO</strong> to take your move back.</div>
+            </div>
+
+            <button id="btn-close-guide" class="primary-btn" style="margin-top: 12px;">GOT IT — LET'S PLAY!</button>
+        </div>
+    </div>
+
+    <!-- Match Over / Victory Modal -->
+    <div id="screen-win" class="modal-overlay" style="display: none;">
+        <div class="royal-wood-card" style="max-width: 400px;">
+            <div class="card-gold-bar"></div>
+            <div class="win-crown">🏆</div>
+            <h2 id="win-title" class="game-logo" style="font-size: 28px;">CHECKMATE!</h2>
+            <p id="win-subtitle" class="modal-sub" style="margin-bottom: 20px;">White wins the match!</p>
+            <button id="btn-win-rematch" class="primary-btn">▶ PLAY REMATCH</button>
+            <button id="btn-win-menu" class="secondary-btn">CHANGE BOARD / DIFFICULTY</button>
+        </div>
+    </div>
+
+    <script src="js/audio.js?v=3"></script>
+    <script src="js/wooden_pieces.js?v=3"></script>
+    <script src="js/chess_logic.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+</body>
+</html>

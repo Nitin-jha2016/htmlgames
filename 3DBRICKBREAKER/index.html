@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CYBERBREAK 3D | Professional 3D Brick Breaker & Leaderboard</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=11">
+    <link rel="apple-touch-icon" href="favicon.svg?v=11">
+    <link rel="stylesheet" href="css/style.css?v=16">
+    <!-- Three.js 3D WebGL Library (Local offline + fallback) -->
+    <script src="js/three.min.js?v=15"></script>
+    <!-- Canvas Confetti for High-Score & Victory Celebrations (Local offline) -->
+    <script src="js/confetti.browser.min.js?v=15"></script>
+</head>
+<body>
+
+    <!-- 3D WebGL Canvas Viewport -->
+    <div id="canvas-container"></div>
+
+    <!-- Mobile Neon Frame Border Lighting (All Mobile Views) -->
+    <div id="mobile-frame-glow" class="frame-tier-0"></div>
+
+    <!-- Floating Score & Notification Popups -->
+    <div id="floating-text-container"></div>
+
+    <!-- HUD (Heads-Up Display) -->
+    <header id="hud">
+        <!-- Left: Score, Sector & Speed Telemetry -->
+        <div class="hud-panel hud-stats-panel">
+            <div class="hud-item">
+                <span class="hud-label">SCORE</span>
+                <span id="hud-score" class="hud-value">0</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-item">
+                <span class="hud-label">SECTOR</span>
+                <span id="hud-level" class="hud-value">1</span>
+            </div>
+            <div class="hud-divider"></div>
+            <div class="hud-item">
+                <span class="hud-label">SPEED</span>
+                <span id="hud-speed" class="hud-value speed-tier-0">1.0x</span>
+            </div>
+        </div>
+
+        <!-- Center: Dynamic Combo Multiplier -->
+        <div class="hud-center">
+            <div id="combo-container">
+                <span class="combo-label">COMBO</span>
+                <span id="hud-combo" class="combo-value">x1</span>
+            </div>
+        </div>
+
+        <!-- Right: Shields & Crisp Vector Action Controls -->
+        <div class="hud-panel hud-actions-panel">
+            <div class="hud-item hud-shields-item">
+                <span class="hud-label">SHIELDS</span>
+                <div id="hud-hearts">
+                    <!-- Dynamic Neon SVG Hearts -->
+                </div>
+            </div>
+            <div class="hud-divider hud-actions-divider"></div>
+            <div class="hud-controls-group">
+                <button id="btn-hud-cam" class="btn-icon" title="Switch Camera (Key: C)" aria-label="Switch Camera">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                </button>
+                <button id="btn-hud-mute" class="btn-icon" title="Toggle Sound (Key: M)" aria-label="Toggle Sound">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                    </svg>
+                </button>
+                <button id="btn-hud-pause" class="btn-icon" title="Pause Game (Key: P / Esc)" aria-label="Pause Game">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16" rx="1"/>
+                        <rect x="14" y="4" width="4" height="16" rx="1"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Active Power-Up Timers Bar -->
+    <div id="hud-buffs"></div>
+
+    <!-- Launch Hint Pill -->
+    <div id="launch-hint" style="display: none;">TAP OR PRESS SPACE TO LAUNCH</div>
+
+    <!-- Mobile Landscape Gamepad Controls (Joystick + Fire Button) -->
+    <div id="landscape-controls" class="joy-right" style="display: none;">
+        <!-- Thumb Action Button (Opposite side of Joystick) -->
+        <div class="landscape-action-side">
+            <button id="btn-joy-fire" class="joy-fire-btn" aria-label="Launch or Fire">
+                <span class="joy-fire-ring"></span>
+                <span class="joy-fire-label">FIRE</span>
+            </button>
+        </div>
+
+        <!-- Analog Neon Joystick + Quick L/R Swap -->
+        <div class="landscape-joy-side">
+            <button id="btn-joy-swap" class="joy-swap-pill" title="Move Joystick Left / Right">⇄ SWAP SIDE</button>
+            <div id="joystick-base" class="joystick-base" aria-label="Paddle Joystick">
+                <span class="joy-arrow joy-arrow-left">◂</span>
+                <span class="joy-arrow joy-arrow-right">▸</span>
+                <div id="joystick-knob" class="joystick-knob"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN: Title & Main Menu
+         ========================================================= -->
+    <div id="screen-title" class="overlay-screen">
+        <div class="cyber-card">
+            <div class="title-logo">
+                <h1 class="game-title">CYBERBREAK</h1>
+                <div class="game-subtitle">3D NEON ARCADE &bull; LEADERBOARD EDITION</div>
+            </div>
+
+            <!-- Arcade Controls Guide -->
+            <div class="controls-guide">
+                <div class="control-pill">
+                    <span class="key-tag">MOUSE / A-D</span>
+                    <span class="action-tag">Move Paddle</span>
+                </div>
+                <div class="control-pill">
+                    <span class="key-tag">SPACE / CLICK</span>
+                    <span class="action-tag">Launch / Lasers</span>
+                </div>
+                <div class="control-pill">
+                    <span class="key-tag">KEY [C]</span>
+                    <span class="action-tag">Camera Angle</span>
+                </div>
+            </div>
+
+            <!-- Main Actions -->
+            <div class="button-stack">
+                <button id="btn-start-game" class="btn-primary" onclick="window.startGame && window.startGame()">INITIALIZE GAME</button>
+                <button id="btn-title-leaderboard" class="btn-secondary" onclick="window.openLeaderboard && window.openLeaderboard()">🏆 LEADERBOARD & RECORDS</button>
+                <button id="btn-title-settings" class="btn-secondary" onclick="window.openSettings && window.openSettings()">⚙️ AUDIO & CONTROLS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN: Pause Menu
+         ========================================================= -->
+    <div id="screen-pause" class="overlay-screen" style="display: none;">
+        <div class="cyber-card" style="max-width: 440px;">
+            <h2 class="modal-title" style="margin-bottom: 24px;">SYSTEM PAUSED</h2>
+            <div class="button-stack">
+                <button id="btn-resume" class="btn-primary">RESUME MISSION</button>
+                <button id="btn-pause-restart" class="btn-secondary">RESTART LEVEL</button>
+                <button id="btn-pause-leaderboard" class="btn-secondary">VIEW LEADERBOARD</button>
+                <button id="btn-pause-settings" class="btn-secondary">SETTINGS</button>
+                <button id="btn-pause-exit" class="btn-danger">ABORT TO TITLE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN: Level Cleared
+         ========================================================= -->
+    <div id="screen-level-clear" class="overlay-screen" style="display: none;">
+        <div class="cyber-card">
+            <h2 class="modal-title" style="color: var(--neon-green);">SECTOR PURGED!</h2>
+            <div class="game-subtitle">DEFENSE MATRIX BREACHED</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">SECTOR CLEARED</span>
+                    <span id="lc-level" class="stat-val">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">TOTAL SCORE</span>
+                    <span id="lc-score" class="stat-val">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">MAX COMBO</span>
+                    <span id="lc-combo" class="stat-val">x1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">SYSTEM BONUS</span>
+                    <span class="stat-val">+1,000</span>
+                </div>
+            </div>
+
+            <button id="btn-next-level" class="btn-primary" style="width: 100%;">ADVANCE TO NEXT SECTOR &rarr;</button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN: Game Over & Leaderboard Submission
+         ========================================================= -->
+    <div id="screen-game-over" class="overlay-screen" style="display: none;">
+        <div class="cyber-card">
+            <h2 class="modal-title" style="color: var(--neon-red);">MISSION TERMINATED</h2>
+            <div id="go-rank-badge" class="rank-callout">Projected Rank: #1</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">FINAL SCORE</span>
+                    <span id="go-score" class="stat-val">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">SECTOR REACHED</span>
+                    <span id="go-level" class="stat-val">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">MAX COMBO</span>
+                    <span id="go-combo" class="stat-val">x1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">BRICKS SHATTERED</span>
+                    <span id="go-bricks" class="stat-val">0</span>
+                </div>
+            </div>
+
+            <!-- Player Call-Sign Entry -->
+            <div class="input-group">
+                <label for="go-player-name" class="input-label">ENTER PILOT CALLSIGN FOR LEADERBOARD</label>
+                <input type="text" id="go-player-name" class="cyber-input" maxlength="12" placeholder="CALLSIGN" value="CYBER_ACE">
+            </div>
+
+            <div class="button-stack">
+                <button id="btn-submit-score" class="btn-primary">SUBMIT SCORE TO LEADERBOARD</button>
+                <button id="btn-play-again" class="btn-secondary">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: Hall of Fame Leaderboard
+         ========================================================= -->
+    <div id="modal-leaderboard" class="overlay-screen" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 HALL OF FAME LEADERBOARD</h2>
+                <button id="btn-close-leaderboard" class="btn-icon" onclick="window.closeLeaderboard && window.closeLeaderboard()">✕</button>
+            </div>
+
+            <!-- Tabs: Global vs Personal vs Today -->
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="all">GLOBAL TOP 15</button>
+                <button class="tab-btn" data-tab="player">MY RUNS</button>
+                <button class="tab-btn" data-tab="today">TODAY'S BEST</button>
+            </div>
+
+            <!-- Scrollable Table -->
+            <div class="table-wrapper">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PILOT</th>
+                            <th>SCORE</th>
+                            <th>SECTOR</th>
+                            <th>COMBO</th>
+                            <th>BADGE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody">
+                        <!-- Populated by leaderboard.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Leaderboard Footer -->
+            <div class="modal-footer">
+                <button id="btn-lb-play-again" class="btn-primary" style="font-size: 13px; padding: 10px 22px;">PLAY AGAIN</button>
+                <button id="btn-reset-scores" class="btn-danger">RESET LEADERBOARD</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: Settings (Audio, Sensitivity, Camera)
+         ========================================================= -->
+    <div id="modal-settings" class="overlay-screen" style="display: none;">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h2 class="modal-title">⚙️ SYSTEM CONFIG</h2>
+                <button id="btn-close-settings" class="btn-icon" onclick="document.getElementById('modal-settings').style.display='none'">✕</button>
+            </div>
+
+            <div class="settings-form">
+                <div class="setting-row">
+                    <span class="setting-label">SFX VOLUME</span>
+                    <input type="range" id="setting-sfx" class="slider-range" min="0" max="100" value="70">
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">SYNTH MUSIC</span>
+                    <input type="range" id="setting-music" class="slider-range" min="0" max="100" value="40">
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">MOUSE SENSITIVITY</span>
+                    <input type="range" id="setting-sens" class="slider-range" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">CAMERA PERSPECTIVE</span>
+                    <select id="setting-cam" class="cyber-select">
+                        <option value="arcade">Isometric Arcade (Recommended)</option>
+                        <option value="action">Action Cam (Behind Paddle)</option>
+                        <option value="topdown">Retro Top-Down</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label">LANDSCAPE JOYSTICK</span>
+                    <select id="setting-joy-side" class="cyber-select">
+                        <option value="right">Right Side (Default)</option>
+                        <option value="left">Left Side</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-close-settings-done" class="btn-primary" onclick="document.getElementById('modal-settings').style.display='none';">SAVE & RETURN</button>
+        </div>
+    </div>
+
+    <!-- Game Scripts (Consolidated Bundle with Cache Buster) -->
+    <script src="js/bundle.js?v=18"></script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUDO 3D | Deluxe Board Game vs PC</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=22">
+    <link rel="stylesheet" href="css/style.css?v=22">
+    <script src="js/three.min.js?v=22"></script>
+</head>
+<body>
+
+    <!-- 3-Second Animated Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-rays"></div>
+        <div class="splash-content">
+            <div class="splash-emblem">
+                <svg viewBox="0 0 260 240" class="splash-svg" aria-label="Ludo 3D Emblem">
+                    <defs>
+                        <linearGradient id="spGreen" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6ee7b7"/>
+                            <stop offset="50%" stop-color="#22c55e"/>
+                            <stop offset="100%" stop-color="#15803d"/>
+                        </linearGradient>
+                        <linearGradient id="spYellow" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="50%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#a16207"/>
+                        </linearGradient>
+                        <linearGradient id="spBlue" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#93c5fd"/>
+                            <stop offset="50%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#1e3a8a"/>
+                        </linearGradient>
+                        <linearGradient id="spRed" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fca5a5"/>
+                            <stop offset="50%" stop-color="#ef4444"/>
+                            <stop offset="100%" stop-color="#991b1b"/>
+                        </linearGradient>
+                        <linearGradient id="diceTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#e5e7eb"/>
+                        </linearGradient>
+                        <linearGradient id="diceLeft" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e5e7eb"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </linearGradient>
+                        <linearGradient id="diceRight" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="100%" stop-color="#d1d5db"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Green Pawn (Left) -->
+                    <g transform="translate(52, 128) rotate(-14)">
+                        <path d="M-19,44 L-10,-8 C-17,-14 -17,-28 -8,-34 C0,-39 10,-37 15,-29 C20,-21 17,-11 10,-8 L19,44 Z" fill="url(#spGreen)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+                        <circle cx="-4" cy="-24" r="4" fill="#ffffff" opacity="0.75"/>
+                    </g>
+
+                    <!-- Yellow Pawn (Top-Left) -->
+                    <g transform="translate(88, 66) rotate(-6)">
+                        <path d="M-19,44 L-10,-8 C-17,-14 -17,-28 -8,-34 C0,-39 10,-37 15,-29 C20,-21 17,-11 10,-8 L19,44 Z" fill="url(#spYellow)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+                        <circle cx="-4" cy="-24" r="4" fill="#ffffff" opacity="0.75"/>
+                    </g>
+
+                    <!-- Blue Pawn (Top-Right) -->
+                    <g transform="translate(166, 68) rotate(12)">
+                        <path d="M-19,44 L-10,-8 C-17,-14 -17,-28 -8,-34 C0,-39 10,-37 15,-29 C20,-21 17,-11 10,-8 L19,44 Z" fill="url(#spBlue)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+                        <circle cx="-4" cy="-24" r="4" fill="#ffffff" opacity="0.75"/>
+                    </g>
+
+                    <!-- Red Pawn (Right) -->
+                    <g transform="translate(212, 134) rotate(16)">
+                        <path d="M-19,44 L-10,-8 C-17,-14 -17,-28 -8,-34 C0,-39 10,-37 15,-29 C20,-21 17,-11 10,-8 L19,44 Z" fill="url(#spRed)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+                        <circle cx="-4" cy="-24" r="4" fill="#ffffff" opacity="0.75"/>
+                    </g>
+
+                    <!-- Center 3D Rounded White Dice -->
+                    <g transform="translate(130, 140)">
+                        <!-- Outer white sticker outline -->
+                        <path d="M-4,-64 L54,-36 Q66,-30 66,-16 L62,40 Q60,54 46,60 L-2,74 Q-16,78 -28,70 L-62,42 Q-72,34 -72,20 L-68,-34 Q-66,-46 -54,-52 L-16,-64 Q-10,-66 -4,-64 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+                        <!-- Left Face (2 pips) -->
+                        <polygon points="-66,-34 -12,-58 -12,18 -64,34" fill="url(#diceLeft)"/>
+                        <!-- Right Face (1 pip) -->
+                        <polygon points="-12,-58 60,-28 56,42 -12,18" fill="url(#diceRight)"/>
+                        <!-- Bottom Face (4 pips) -->
+                        <polygon points="-64,34 -12,18 56,42 2,68" fill="url(#diceTop)"/>
+                        <!-- Pips: Left face (2) -->
+                        <ellipse cx="-28" cy="-24" rx="7" ry="10" transform="rotate(14 -28 -24)" fill="#111827"/>
+                        <ellipse cx="-48" cy="10" rx="7" ry="10" transform="rotate(14 -48 10)" fill="#111827"/>
+                        <!-- Pips: Right face (1) -->
+                        <ellipse cx="26" cy="-10" rx="9" ry="12" transform="rotate(-14 26 -10)" fill="#111827"/>
+                        <!-- Pips: Bottom face (4) -->
+                        <ellipse cx="-26" cy="40" rx="9" ry="5.5" fill="#111827"/>
+                        <ellipse cx="0" cy="34" rx="9" ry="5.5" fill="#111827"/>
+                        <ellipse cx="-2" cy="54" rx="9" ry="5.5" fill="#111827"/>
+                        <ellipse cx="24" cy="46" rx="9" ry="5.5" fill="#111827"/>
+                    </g>
+                </svg>
+            </div>
+            <h1 class="splash-title">LUDO 3D</h1>
+            <p class="splash-sub">DELUXE BOARD EDITION</p>
+            <div class="splash-bar-wrap">
+                <div class="splash-bar-fill"></div>
+            </div>
+            <span class="splash-loading-text">LOADING 3D BOARD...</span>
+        </div>
+    </div>
+
+    <!-- Portrait-Only Phone Rotation Guide Overlay (Shown when phone is rotated to landscape) -->
+    <div id="rotate-phone-overlay" role="dialog" aria-live="polite" aria-label="Rotate your phone vertically">
+        <div class="rotate-card">
+            <div class="rotate-phone-stage" aria-hidden="true">
+                <svg viewBox="0 0 180 140" class="rotate-phone-svg">
+                    <!-- Curved Golden Rotation Arrows -->
+                    <g class="rotate-arrows">
+                        <path d="M40,42 A52,52 0 0,1 132,34" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+                        <polygon points="136,41 136,24 121,32" fill="#fde047"/>
+                        <path d="M140,98 A52,52 0 0,1 48,106" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+                        <polygon points="44,99 44,116 59,108" fill="#fde047"/>
+                    </g>
+                    <!-- Animated Phone Silhouette Rotating Landscape -> Portrait -->
+                    <g class="rotate-phone-device">
+                        <rect x="65" y="28" width="50" height="84" rx="10" fill="#0b2458" stroke="#ffffff" stroke-width="3.5"/>
+                        <rect x="70" y="37" width="40" height="62" rx="4" fill="#1d6de6"/>
+                        <!-- Mini Ludo Grid inside Phone Screen -->
+                        <rect x="76" y="49" width="12" height="12" rx="2" fill="#22c55e"/>
+                        <rect x="92" y="49" width="12" height="12" rx="2" fill="#facc15"/>
+                        <rect x="76" y="65" width="12" height="12" rx="2" fill="#ef4444"/>
+                        <rect x="92" y="65" width="12" height="12" rx="2" fill="#38bdf8"/>
+                        <circle cx="90" cy="105" r="3" fill="#fde047"/>
+                        <rect x="82" y="32" width="16" height="2.5" rx="1.2" fill="rgba(255,255,255,0.65)"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="rotate-text-col">
+                <span class="rotate-pill">PORTRAIT MODE ONLY</span>
+                <h2 class="rotate-title">ROTATE YOUR PHONE</h2>
+                <p class="rotate-desc">Hold your phone vertically for the best 3D Ludo experience. Opposite players automatically get their own Dice Bar at the top!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Viewport (WebGL 3D + Seamless Canvas 3D Fallback) -->
+    <div id="ludo-viewport"></div>
+
+    <!-- Top Scoreboard & Crisp Vector Controls -->
+    <header id="hud-top">
+        <div id="players-bar"></div>
+        <div class="hud-actions">
+            <span id="hud-diff-badge" class="diff-badge diff-medium">MEDIUM</span>
+            <button id="btn-cam-cycle" class="hud-icon-btn" title="Switch 3D Camera Angle" aria-label="Camera View">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+            </button>
+            <button id="btn-sound-toggle" class="hud-icon-btn" title="Mute / Unmute" aria-label="Toggle Sound">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+            </button>
+            <button id="btn-new-game" class="hud-icon-btn" title="Match Setup Menu" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Opposite-Side 180° Tabletop Roll Bar (for Green / Yellow friends sitting across the table) -->
+    <div id="hud-top-roll" class="hud-roll-bar hud-top-roll" aria-label="Opposite Player Controls">
+        <div id="turn-timer-ring-top" class="timer-ring-wrap" title="15s Turn Countdown">
+            <svg viewBox="0 0 44 44" class="timer-svg">
+                <circle cx="22" cy="22" r="18" class="timer-track"/>
+                <circle id="timer-progress-circle-top" cx="22" cy="22" r="18" class="timer-progress"/>
+            </svg>
+            <span id="timer-seconds-text-top" class="timer-text">15</span>
+        </div>
+        <div id="turn-banner-top" class="turn-banner">YELLOW'S TURN</div>
+        <div id="dice-result-badge-top" class="dice-result-badge">-</div>
+        <button id="btn-roll-dice-top" class="btn-roll-dice">ROLL 3D DICE</button>
+    </div>
+
+    <!-- Live Status Toast -->
+    <div id="status-toast"></div>
+
+    <!-- Bottom Turn Timer & 3D Dice Controls -->
+    <footer id="hud-bottom" class="hud-roll-bar">
+        <div id="turn-timer-ring" class="timer-ring-wrap" title="15s Turn Countdown">
+            <svg viewBox="0 0 44 44" class="timer-svg">
+                <circle cx="22" cy="22" r="18" class="timer-track"/>
+                <circle id="timer-progress-circle" cx="22" cy="22" r="18" class="timer-progress"/>
+            </svg>
+            <span id="timer-seconds-text" class="timer-text">15</span>
+        </div>
+        <div id="turn-banner" class="turn-banner">YOUR TURN</div>
+        <div id="dice-result-badge" class="dice-result-badge">-</div>
+        <button id="btn-roll-dice" class="btn-roll-dice">ROLL 3D DICE</button>
+    </footer>
+
+    <!-- Match Setup Modal (Royal Blue & Gold Ludo King Inspired Main Menu) -->
+    <div id="screen-setup" class="modal-overlay lk-menu-overlay">
+        <div class="lk-menu-shell">
+            <!-- Iconic LUDO 3D Crown + Letter Medallions + 3D Board & Pawns Hero -->
+            <div class="lk-hero">
+                <svg viewBox="0 0 380 182" class="lk-hero-svg" aria-label="Ludo 3D Royal Logo">
+                    <defs>
+                        <linearGradient id="lkCrownGold" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fff3a0"/>
+                            <stop offset="45%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#b45309"/>
+                        </linearGradient>
+                        <linearGradient id="lkPawnBlue" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc"/>
+                            <stop offset="45%" stop-color="#0284c7"/>
+                            <stop offset="100%" stop-color="#075985"/>
+                        </linearGradient>
+                        <linearGradient id="lkPawnYellow" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="48%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#a16207"/>
+                        </linearGradient>
+                        <linearGradient id="lkPawnRed" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fca5a5"/>
+                            <stop offset="48%" stop-color="#dc2626"/>
+                            <stop offset="100%" stop-color="#7f1d1d"/>
+                        </linearGradient>
+                        <linearGradient id="lkPawnGreen" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#bbf7d0"/>
+                            <stop offset="48%" stop-color="#22c55e"/>
+                            <stop offset="100%" stop-color="#14532d"/>
+                        </linearGradient>
+                        <filter id="lkDropShadow" x="-15%" y="-15%" width="130%" height="140%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#021138" flood-opacity="0.65"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Perspective Mini 3D Ludo Board -->
+                    <g filter="url(#lkDropShadow)">
+                        <!-- Outer board rim -->
+                        <polygon points="104,102 276,102 316,162 64,162" fill="#0f2f6b" stroke="#ffd84d" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Board inner surface -->
+                        <polygon points="109,105 271,105 306,158 74,158" fill="#ffffff"/>
+                        <!-- Top-Left Red Yard -->
+                        <polygon points="109,105 168,105 159,126 95,126" fill="#dc2626"/>
+                        <polygon points="117,108 160,108 154,123 106,123" fill="#ffffff"/>
+                        <circle cx="126" cy="113" r="3" fill="#dc2626"/><circle cx="145" cy="113" r="3" fill="#dc2626"/>
+                        <circle cx="121" cy="119" r="3" fill="#dc2626"/><circle cx="142" cy="119" r="3" fill="#dc2626"/>
+                        <!-- Top-Right Green Yard -->
+                        <polygon points="212,105 271,105 285,126 221,126" fill="#16a34a"/>
+                        <polygon points="220,108 263,108 274,123 226,123" fill="#ffffff"/>
+                        <circle cx="235" cy="113" r="3" fill="#16a34a"/><circle cx="254" cy="113" r="3" fill="#16a34a"/>
+                        <circle cx="238" cy="119" r="3" fill="#16a34a"/><circle cx="259" cy="119" r="3" fill="#16a34a"/>
+                        <!-- Bottom-Left Blue Yard -->
+                        <polygon points="90,134 156,134 146,158 74,158" fill="#0284c7"/>
+                        <polygon points="100,138 148,138 140,154 87,154" fill="#ffffff"/>
+                        <circle cx="111" cy="143" r="3.4" fill="#0284c7"/><circle cx="132" cy="143" r="3.4" fill="#0284c7"/>
+                        <circle cx="105" cy="150" r="3.4" fill="#0284c7"/><circle cx="128" cy="150" r="3.4" fill="#0284c7"/>
+                        <!-- Bottom-Right Yellow Yard -->
+                        <polygon points="224,134 290,134 306,158 234,158" fill="#eab308"/>
+                        <polygon points="232,138 280,138 293,154 240,154" fill="#ffffff"/>
+                        <circle cx="248" cy="143" r="3.4" fill="#eab308"/><circle cx="269" cy="143" r="3.4" fill="#eab308"/>
+                        <circle cx="252" cy="150" r="3.4" fill="#eab308"/><circle cx="275" cy="150" r="3.4" fill="#eab308"/>
+                        <!-- Colored Center Cross Lanes -->
+                        <polygon points="181,105 199,105 199,126 181,126" fill="#16a34a" opacity="0.85"/>
+                        <polygon points="178,134 202,134 204,158 176,158" fill="#0284c7" opacity="0.85"/>
+                        <polygon points="95,126 159,126 156,134 90,134" fill="#dc2626" opacity="0.85"/>
+                        <polygon points="221,126 285,126 290,134 224,134" fill="#eab308" opacity="0.85"/>
+                        <!-- Center White 3D Dice -->
+                        <g transform="translate(190, 114)">
+                            <rect x="-20" y="-17" width="40" height="34" rx="9" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+                            <path d="M-18,-9 L2,-16 L19,-7 L19,10 L1,17 L-18,9 Z" fill="#ffffff"/>
+                            <path d="M1,1 L19,-7 L19,10 L1,17 Z" fill="#cbd5e1"/>
+                            <circle cx="-8" cy="-8" r="2.6" fill="#0f172a"/>
+                            <circle cx="2" cy="-11" r="2.6" fill="#0f172a"/>
+                            <circle cx="10" cy="-7" r="2.6" fill="#0f172a"/>
+                            <circle cx="-11" cy="2" r="2.5" fill="#0f172a"/>
+                            <circle cx="-5" cy="6" r="2.5" fill="#0f172a"/>
+                            <circle cx="-9" cy="10" r="2.5" fill="#0f172a"/>
+                            <circle cx="10" cy="4" r="2.7" fill="#0f172a"/>
+                        </g>
+                    </g>
+
+                    <!-- Back Pawns (Red Left, Green Right) -->
+                    <g transform="translate(96, 102)" filter="url(#lkDropShadow)">
+                        <path d="M-12,24 L-5,-6 C-11,-10 -11,-19 -4,-23 C2,-26 9,-23 11,-17 C13,-11 10,-7 5,-6 L12,24 Q0,29 -12,24 Z" fill="url(#lkPawnRed)" stroke="#450a0a" stroke-width="1.5"/>
+                        <circle cx="-2" cy="-16" r="2.6" fill="#ffffff" opacity="0.7"/>
+                    </g>
+                    <g transform="translate(284, 102)" filter="url(#lkDropShadow)">
+                        <path d="M-12,24 L-5,-6 C-11,-10 -11,-19 -4,-23 C2,-26 9,-23 11,-17 C13,-11 10,-7 5,-6 L12,24 Q0,29 -12,24 Z" fill="url(#lkPawnGreen)" stroke="#052e16" stroke-width="1.5"/>
+                        <circle cx="-2" cy="-16" r="2.6" fill="#ffffff" opacity="0.7"/>
+                    </g>
+
+                    <!-- Front Big Pawns (Blue Left, Yellow Right) -->
+                    <g transform="translate(56, 134)" filter="url(#lkDropShadow)">
+                        <path d="M-24,36 L-10,-10 C-18,-15 -18,-29 -7,-35 C3,-40 15,-35 18,-25 C20,-17 15,-12 10,-10 L24,36 Q0,45 -24,36 Z" fill="url(#lkPawnBlue)" stroke="#082f49" stroke-width="2"/>
+                        <circle cx="-4" cy="-24" r="4.5" fill="#ffffff" opacity="0.72"/>
+                    </g>
+                    <g transform="translate(324, 134)" filter="url(#lkDropShadow)">
+                        <path d="M-24,36 L-10,-10 C-18,-15 -18,-29 -7,-35 C3,-40 15,-35 18,-25 C20,-17 15,-12 10,-10 L24,36 Q0,45 -24,36 Z" fill="url(#lkPawnYellow)" stroke="#713f12" stroke-width="2"/>
+                        <circle cx="-4" cy="-24" r="4.5" fill="#ffffff" opacity="0.78"/>
+                    </g>
+
+                    <!-- 3D Gold Badge above O -->
+                    <text x="275" y="34" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="900" fill="#fde047" stroke="#713f12" stroke-width="0.9" letter-spacing="2">3D</text>
+
+                    <!-- Four Glossy White Circular LUDO Medallions -->
+                    <g filter="url(#lkDropShadow)">
+                        <!-- L -->
+                        <circle cx="110" cy="64" r="24" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+                        <text x="110" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="32" font-weight="900" fill="#0284c7">L</text>
+                        <!-- U -->
+                        <circle cx="163" cy="64" r="24" fill="#ffffff" stroke="#dc2626" stroke-width="3.5"/>
+                        <text x="163" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="32" font-weight="900" fill="#dc2626">U</text>
+                        <!-- D -->
+                        <circle cx="216" cy="64" r="24" fill="#ffffff" stroke="#16a34a" stroke-width="3.5"/>
+                        <text x="216" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="32" font-weight="900" fill="#16a34a">D</text>
+                        <!-- O -->
+                        <circle cx="269" cy="64" r="24" fill="#ffffff" stroke="#eab308" stroke-width="3.5"/>
+                        <text x="269" y="75" text-anchor="middle" font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-size="32" font-weight="900" fill="#eab308">O</text>
+                    </g>
+
+                    <!-- Golden Royal Crown tilted over L -->
+                    <g transform="translate(97, 35) rotate(-14)" filter="url(#lkDropShadow)">
+                        <path d="M-26,12 L-32,-14 L-12,-2 L0,-20 L12,-2 L32,-14 L26,12 Z" fill="url(#lkCrownGold)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="-26" y="10" width="52" height="7" rx="3" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/>
+                        <circle cx="-32" cy="-15" r="3.4" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/>
+                        <circle cx="0" cy="-21" r="4" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/>
+                        <circle cx="32" cy="-15" r="3.4" fill="#fef08a" stroke="#78350f" stroke-width="1.2"/>
+                        <circle cx="0" cy="4" r="2.6" fill="#dc2626"/>
+                        <circle cx="-13" cy="5" r="2.1" fill="#0284c7"/>
+                        <circle cx="13" cy="5" r="2.1" fill="#16a34a"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Auto-Save Resume Banner (shown automatically if a saved match exists) -->
+            <div id="resume-box" class="resume-box lk-resume-box" style="display: none;">
+                <button id="btn-resume-match" class="resume-btn">
+                    <span class="resume-title">▶ RESUME LAST GAME</span>
+                    <span id="resume-meta" class="resume-meta">Saved match ready</span>
+                </button>
+                <button id="btn-clear-save" class="resume-clear-btn" title="Discard saved match">✕</button>
+            </div>
+
+            <!-- Mode Cards: VS PC (1v1, 1v3) + Play with Friends Offline (2P / 3P / 4P) -->
+            <div class="lk-mode-grid">
+                <button class="preset-btn lk-mode-card selected" data-preset="1v1">
+                    <span class="lk-card-art">
+                        <svg viewBox="0 0 84 44" class="lk-card-icon" aria-hidden="true">
+                            <rect x="26" y="5" width="32" height="34" rx="5" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+                            <rect x="30" y="9" width="24" height="22" rx="2" fill="#0b2a66"/>
+                            <text x="42" y="25" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="900" fill="#ffffff">VS</text>
+                            <circle cx="42" cy="35" r="2" fill="#78350f"/>
+                        </svg>
+                    </span>
+                    <span class="lk-card-banner">1 VS 1 PC</span>
+                </button>
+
+                <button class="preset-btn lk-mode-card" data-preset="1v3">
+                    <span class="lk-card-art">
+                        <svg viewBox="0 0 84 44" class="lk-card-icon" aria-hidden="true">
+                            <rect x="8" y="8" width="20" height="28" rx="4" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
+                            <rect x="11" y="12" width="14" height="17" rx="1.5" fill="#0b2a66"/>
+                            <rect x="56" y="8" width="20" height="28" rx="4" fill="#facc15" stroke="#78350f" stroke-width="1.8"/>
+                            <rect x="59" y="12" width="14" height="17" rx="1.5" fill="#0b2a66"/>
+                            <circle cx="42" cy="22" r="10" fill="#22c55e" stroke="#fde047" stroke-width="2"/>
+                            <text x="42" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="900" fill="#ffffff">1v3</text>
+                        </svg>
+                    </span>
+                    <span class="lk-card-banner">1 VS 3 PCS</span>
+                </button>
+
+                <!-- Dedicated Offline Pass & Play with Friends Card (2P / 3P / 4P) -->
+                <div id="friends-mode-card" class="lk-mode-card lk-friends-card">
+                    <div class="lk-friends-top" id="friends-card-header" role="button" tabindex="0" aria-label="Play with Friends Offline">
+                        <svg viewBox="0 0 92 40" class="lk-friends-icon" aria-hidden="true">
+                            <circle cx="19" cy="14" r="6" fill="#ef4444" stroke="#fef08a" stroke-width="1.5"/>
+                            <path d="M9,34 C9,25 14,22 19,22 C24,22 29,25 29,34 Z" fill="#ef4444" stroke="#fef08a" stroke-width="1.3"/>
+                            <circle cx="73" cy="14" r="6" fill="#38bdf8" stroke="#fef08a" stroke-width="1.5"/>
+                            <path d="M63,34 C63,25 68,22 73,22 C78,22 83,25 83,34 Z" fill="#38bdf8" stroke="#fef08a" stroke-width="1.3"/>
+                            <circle cx="38" cy="12" r="6.5" fill="#22c55e" stroke="#ffffff" stroke-width="1.6"/>
+                            <path d="M27,35 C27,25 32,21 38,21 C44,21 49,25 49,35 Z" fill="#22c55e" stroke="#ffffff" stroke-width="1.4"/>
+                            <circle cx="54" cy="12" r="6.5" fill="#facc15" stroke="#ffffff" stroke-width="1.6"/>
+                            <path d="M43,35 C43,25 48,21 54,21 C60,21 65,25 65,35 Z" fill="#facc15" stroke="#ffffff" stroke-width="1.4"/>
+                        </svg>
+                        <div class="lk-friends-text">
+                            <span class="lk-friends-title">PLAY WITH FRIENDS</span>
+                            <span class="lk-friends-sub">Offline • Pass &amp; Play on This Device</span>
+                        </div>
+                    </div>
+                    <div class="lk-friends-counts">
+                        <button type="button" class="preset-btn lk-friend-count-btn" data-preset="pass2">
+                            <span class="fc-num">2P</span>
+                            <span class="fc-label">2 Friends</span>
+                        </button>
+                        <button type="button" class="preset-btn lk-friend-count-btn" data-preset="pass3">
+                            <span class="fc-num">3P</span>
+                            <span class="fc-label">3 Friends</span>
+                        </button>
+                        <button type="button" class="preset-btn lk-friend-count-btn" data-preset="pass4">
+                            <span class="fc-num">4P</span>
+                            <span class="fc-label">4 Friends</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Royal Glass Options Panel (Preserves All Options: 4 Boards, 4 Color Slots, 3 Difficulties) -->
+            <div class="lk-options-panel">
+                <!-- 1. Board Style -->
+                <div class="setup-section">
+                    <span class="setup-label lk-label">Select Board Style</span>
+                    <div class="board-grid lk-board-grid">
+                        <button class="board-pick-btn lk-board-card selected" data-theme="wood">
+                            <span class="lk-board-thumb">
+                                <svg viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="1" y="1" width="46" height="46" rx="7" fill="#7c4a1e" stroke="#f5c26b" stroke-width="2"/>
+                                    <rect x="5" y="5" width="38" height="38" rx="3" fill="#f3dfc1"/>
+                                    <rect x="6" y="6" width="14" height="14" rx="2" fill="#dc2626"/>
+                                    <rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="28" y="6" width="14" height="14" rx="2" fill="#16a34a"/>
+                                    <rect x="30.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="6" y="28" width="14" height="14" rx="2" fill="#2563eb"/>
+                                    <rect x="8.5" y="30.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="28" y="28" width="14" height="14" rx="2" fill="#eab308"/>
+                                    <rect x="30.5" y="30.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <polygon points="20,20 28,20 24,24" fill="#16a34a"/>
+                                    <polygon points="28,20 28,28 24,24" fill="#eab308"/>
+                                    <polygon points="28,28 20,28 24,24" fill="#2563eb"/>
+                                    <polygon points="20,28 20,20 24,24" fill="#dc2626"/>
+                                </svg>
+                            </span>
+                            <span class="lk-board-info">
+                                <span class="board-name">Classic Wood</span>
+                                <span class="lk-board-sub">Warm Oak</span>
+                            </span>
+                        </button>
+
+                        <button class="board-pick-btn lk-board-card" data-theme="royal">
+                            <span class="lk-board-thumb">
+                                <svg viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="1" y="1" width="46" height="46" rx="7" fill="#d4af37" stroke="#fef08a" stroke-width="2"/>
+                                    <rect x="5" y="5" width="38" height="38" rx="3" fill="#ffffff"/>
+                                    <rect x="6" y="6" width="14" height="14" rx="2" fill="#e11d48"/>
+                                    <rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="28" y="6" width="14" height="14" rx="2" fill="#10b981"/>
+                                    <rect x="30.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="6" y="28" width="14" height="14" rx="2" fill="#1d4ed8"/>
+                                    <rect x="8.5" y="30.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <rect x="28" y="28" width="14" height="14" rx="2" fill="#f59e0b"/>
+                                    <rect x="30.5" y="30.5" width="9" height="9" rx="1" fill="#fff"/>
+                                    <polygon points="20,20 28,20 24,24" fill="#10b981"/>
+                                    <polygon points="28,20 28,28 24,24" fill="#f59e0b"/>
+                                    <polygon points="28,28 20,28 24,24" fill="#1d4ed8"/>
+                                    <polygon points="20,28 20,20 24,24" fill="#e11d48"/>
+                                </svg>
+                            </span>
+                            <span class="lk-board-info">
+                                <span class="board-name">Royal Marble</span>
+                                <span class="lk-board-sub">Gold &amp; Pearl</span>
+                            </span>
+                        </button>
+
+                        <button class="board-pick-btn lk-board-card" data-theme="neon">
+                            <span class="lk-board-thumb">
+                                <svg viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="1" y="1" width="46" height="46" rx="7" fill="#091228" stroke="#00e5ff" stroke-width="2"/>
+                                    <rect x="5" y="5" width="38" height="38" rx="3" fill="#0f1f40"/>
+                                    <rect x="6" y="6" width="14" height="14" rx="2" fill="#ff2a6d"/>
+                                    <rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#091228"/>
+                                    <rect x="28" y="6" width="14" height="14" rx="2" fill="#05ffa1"/>
+                                    <rect x="30.5" y="8.5" width="9" height="9" rx="1" fill="#091228"/>
+                                    <rect x="6" y="28" width="14" height="14" rx="2" fill="#00d8ff"/>
+                                    <rect x="8.5" y="30.5" width="9" height="9" rx="1" fill="#091228"/>
+                                    <rect x="28" y="28" width="14" height="14" rx="2" fill="#ffe600"/>
+                                    <rect x="30.5" y="30.5" width="9" height="9" rx="1" fill="#091228"/>
+                                    <polygon points="20,20 28,20 24,24" fill="#05ffa1"/>
+                                    <polygon points="28,20 28,28 24,24" fill="#ffe600"/>
+                                    <polygon points="28,28 20,28 24,24" fill="#00d8ff"/>
+                                    <polygon points="20,28 20,20 24,24" fill="#ff2a6d"/>
+                                </svg>
+                            </span>
+                            <span class="lk-board-info">
+                                <span class="board-name">Neon Cyber</span>
+                                <span class="lk-board-sub">Glowing Grid</span>
+                            </span>
+                        </button>
+
+                        <button class="board-pick-btn lk-board-card" data-theme="emerald">
+                            <span class="lk-board-thumb">
+                                <svg viewBox="0 0 48 48" aria-hidden="true">
+                                    <rect x="1" y="1" width="46" height="46" rx="7" fill="#0d3d29" stroke="#e2b959" stroke-width="2"/>
+                                    <rect x="5" y="5" width="38" height="38" rx="3" fill="#145c3e"/>
+                                    <rect x="6" y="6" width="14" height="14" rx="2" fill="#dc2626"/>
+                                    <rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#f7f1e1"/>
+                                    <rect x="28" y="6" width="14" height="14" rx="2" fill="#22c55e"/>
+                                    <rect x="30.5" y="8.5" width="9" height="9" rx="1" fill="#f7f1e1"/>
+                                    <rect x="6" y="28" width="14" height="14" rx="2" fill="#2563eb"/>
+                                    <rect x="8.5" y="30.5" width="9" height="9" rx="1" fill="#f7f1e1"/>
+                                    <rect x="28" y="28" width="14" height="14" rx="2" fill="#eab308"/>
+                                    <rect x="30.5" y="30.5" width="9" height="9" rx="1" fill="#f7f1e1"/>
+                                    <polygon points="20,20 28,20 24,24" fill="#22c55e"/>
+                                    <polygon points="28,20 28,28 24,24" fill="#eab308"/>
+                                    <polygon points="28,28 20,28 24,24" fill="#2563eb"/>
+                                    <polygon points="20,28 20,20 24,24" fill="#dc2626"/>
+                                </svg>
+                            </span>
+                            <span class="lk-board-info">
+                                <span class="board-name">Emerald Club</span>
+                                <span class="lk-board-sub">VIP Felt</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Players (Tap any color to cycle HUMAN / PC / OFF) -->
+                <div class="setup-section">
+                    <span class="setup-label lk-label">Tap Color Slot (Human / PC / Off)</span>
+                    <div class="slots-grid">
+                        <button class="slot-pick-btn" data-slot="red">
+                            <span class="color-swatch" style="background:#e02d2d"></span>
+                            <span class="slot-color-name">Red</span>
+                            <span class="slot-role-tag role-human">HUMAN</span>
+                        </button>
+                        <button class="slot-pick-btn" data-slot="green">
+                            <span class="color-swatch" style="background:#1ea84f"></span>
+                            <span class="slot-color-name">Green</span>
+                            <span class="slot-role-tag role-off">OFF</span>
+                        </button>
+                        <button class="slot-pick-btn" data-slot="yellow">
+                            <span class="color-swatch" style="background:#f2be16"></span>
+                            <span class="slot-color-name">Yellow</span>
+                            <span class="slot-role-tag role-pc">PC</span>
+                        </button>
+                        <button class="slot-pick-btn" data-slot="blue">
+                            <span class="color-swatch" style="background:#2563eb"></span>
+                            <span class="slot-color-name">Blue</span>
+                            <span class="slot-role-tag role-off">OFF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Friend Names (Optional — shown when 2+ local humans are active) -->
+                <div id="section-friend-names" class="setup-section" style="display: none;">
+                    <span class="setup-label lk-label">Friend Names (Optional)</span>
+                    <div id="friend-names-grid" class="friend-names-grid"></div>
+                </div>
+
+                <!-- 4. PC Difficulty (shown whenever at least 1 PC slot is active) -->
+                <div id="section-pc-diff" class="setup-section" style="margin-bottom: 0;">
+                    <span class="setup-label lk-label">PC Difficulty</span>
+                    <div class="diff-grid">
+                        <button class="diff-pick-btn" data-diff="easy">Easy</button>
+                        <button class="diff-pick-btn selected" data-diff="medium">Medium</button>
+                        <button class="diff-pick-btn" data-diff="hard">Difficult</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-start-match" class="primary-btn lk-play-btn">▶ START NEW 3D MATCH</button>
+            <p class="hint-foot lk-hint-foot">15s Turn Timer &bull; Auto-Saves every move &bull; Click 3D dice or press Space</p>
+        </div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div id="screen-win" class="modal-overlay" style="display: none;">
+        <div class="wood-card" style="max-width: 440px;">
+            <div class="card-top-accent"></div>
+            <h2 id="win-title" class="game-logo">🏆 YOU WIN!</h2>
+            <p id="win-subtitle" class="game-tagline" style="margin-bottom: 24px;">All 4 pawns reached home!</p>
+            <button id="btn-win-rematch" class="primary-btn">PLAY REMATCH</button>
+            <button id="btn-win-menu" class="secondary-btn">CHANGE BOARD / DIFFICULTY</button>
+        </div>
+    </div>
+
+    <script src="js/audio.js?v=22"></script>
+    <script src="js/ludo_logic.js?v=22"></script>
+    <script src="js/ludo_3d.js?v=22"></script>
+    <script src="js/main.js?v=22"></script>
+</body>
+</html>

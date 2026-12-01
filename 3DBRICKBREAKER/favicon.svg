@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1530"/>
+      <stop offset="100%" stop-color="#040814"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#ff0077"/>
+    </linearGradient>
+    <radialGradient id="ballGlow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+  </defs>
+  <!-- Rounded Cyber Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="url(#border)" stroke-width="3"/>
+  <!-- Top 3D Neon Bricks -->
+  <rect x="10" y="12" width="13" height="7" rx="2" fill="#00f0ff"/>
+  <rect x="25.5" y="12" width="13" height="7" rx="2" fill="#ff0088"/>
+  <rect x="41" y="12" width="13" height="7" rx="2" fill="#ffbb00"/>
+  <rect x="17" y="22" width="13" height="7" rx="2" fill="#00ff88"/>
+  <rect x="34" y="22" width="13" height="7" rx="2" fill="#a855f7"/>
+  <!-- Glowing Energy Ball -->
+  <circle cx="32" cy="39" r="5.5" fill="url(#ballGlow)"/>
+  <!-- Glowing Cyber Paddle -->
+  <rect x="14" y="49" width="36" height="6" rx="3" fill="#00f0ff"/>
+  <rect x="19" y="50.5" width="26" height="3" rx="1.5" fill="#ffffff" opacity="0.8"/>
+</svg>

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "seed_1",
+    "name": "NEO_BREAKER",
+    "score": 48500,
+    "level": 5,
+    "maxCombo": 14,
+    "date": "2026-11-10T12:00:00Z",
+    "badge": "\ud83d\udc51 Legend"
+  },
+  {
+    "id": "seed_2",
+    "name": "CYBER_NINJA",
+    "score": 39200,
+    "level": 5,
+    "maxCombo": 11,
+    "date": "2026-11-11T15:30:00Z",
+    "badge": "\u26a1 Master"
+  },
+  {
+    "id": "seed_3",
+    "name": "VORTEX_99",
+    "score": 31800,
+    "level": 4,
+    "maxCombo": 9,
+    "date": "2026-11-12T09:15:00Z",
+    "badge": "\ud83d\udd25 Elite"
+  },
+  {
+    "id": "seed_4",
+    "name": "SYNTH_WAVE",
+    "score": 26400,
+    "level": 4,
+    "maxCombo": 8,
+    "date": "2026-11-12T18:40:00Z",
+    "badge": "\ud83d\udc8e Pro"
+  },
+  {
+    "id": "seed_5",
+    "name": "GLITCH_GOD",
+    "score": 21900,
+    "level": 3,
+    "maxCombo": 7,
+    "date": "2026-11-13T08:20:00Z",
+    "badge": "\ud83d\udc8e Pro"
+  },
+  {
+    "id": "srv_1796081789854",
+    "name": "NITIN",
+    "score": 18145,
+    "level": 1,
+    "maxCombo": 24,
+    "bricksDestroyed": 45,
+    "timeSeconds": 29,
+    "date": "2026-12-01T05:06:29.854282Z",
+    "badge": "\ud83d\udc8e Pro"
+  },
+  {
+    "id": "seed_6",
+    "name": "RETRO_QUEEN",
+    "score": 17500,
+    "level": 3,
+    "maxCombo": 6,
+    "date": "2026-11-13T10:05:00Z",
+    "badge": "\u2b50 Veteran"
+  },
+  {
+    "id": "srv_1796083110066",
+    "name": "PLAYER_ONE",
+    "score": 16305,
+    "level": 2,
+    "maxCombo": 18,
+    "bricksDestroyed": 51,
+    "timeSeconds": 52,
+    "date": "2026-12-01T05:28:30.066062Z",
+    "badge": "\ud83d\udc8e Pro"
+  },
+  {
+    "id": "srv_1796081437170",
+    "name": "PLAYER_ONE",
+    "score": 15756,
+    "level": 1,
+    "maxCombo": 23,
+    "bricksDestroyed": 46,
+    "timeSeconds": 31,
+    "date": "2026-12-01T05:00:37.170254Z",
+    "badge": "\ud83d\udc8e Pro"
+  },
+  {
+    "id": "seed_7",
+    "name": "BYTE_RUNNER",
+    "score": 14200,
+    "level": 2,
+    "maxCombo": 5,
+    "date": "2026-11-13T11:45:00Z",
+    "badge": "\u2b50 Veteran"
+  },
+  {
+    "id": "seed_8",
+    "name": "PIXEL_PUNK",
+    "score": 11000,
+    "level": 2,
+    "maxCombo": 4,
+    "date": "2026-11-13T12:10:00Z",
+    "badge": "\ud83d\ude80 Rookie"
+  },
+  {
+    "id": "srv_1796084004723",
+    "name": "JHA",
+    "score": 3017,
+    "level": 1,
+    "maxCombo": 4,
+    "bricksDestroyed": 22,
+    "timeSeconds": 62,
+    "date": "2026-12-01T05:43:24.723925Z",
+    "badge": "\u2b50 Veteran"
+  }
+]
